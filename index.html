@@ -302,49 +302,6 @@
             box-shadow: 0 0 9px var(--accent);
         }
 
-        .rack-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
-        .rc {
-            height: 56px;
-            background: var(--surface2);
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text2);
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .rc .rc-led {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #cbd5e1;
-            margin-bottom: 2px;
-        }
-
-        .rc.act {
-            border-color: var(--accent);
-            background: rgba(59, 130, 246, 0.12);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-            transform: scale(1.03);
-            color: var(--text);
-        }
-
-        .rc.act .rc-led {
-            background: var(--accent);
-            box-shadow: 0 0 10px var(--accent);
-        }
-
         .inv-hdr {
             display: flex;
             justify-content: space-between;
@@ -749,69 +706,48 @@
             border-radius: 4px;
         }
 
-        .comp-stack-pane {
-            flex: 0 0 135px;
-            background: var(--surface);
-            border: 1.5px solid var(--border);
-            border-radius: 20px;
-            padding: 1rem 0.75rem;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
-            height: fit-content;
-        }
-
-        .comp-bay {
-            width: 100%;
-            height: 85px;
-            border: 2px dashed var(--border);
-            border-radius: 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--text2);
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            background: var(--surface2);
-            user-select: none;
-        }
-
-        .comp-bay:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .comp-bay.glowing-active {
-            background: radial-gradient(circle, #fff7ed 0%, #facc15 60%, #eab308 100%) !important;
-            border: 3.5px solid #facc15 !important;
-            box-shadow: 0 0 32px rgba(250, 204, 21, 0.95), inset 0 0 18px #ffffff !important;
-            color: #000000 !important;
-            transform: scale(1.05);
-            z-index: 10;
-        }
-
         @media(max-width: 950px) {
             .main-layout {
                 flex-direction: column;
             }
-            .rack-pane, .comp-stack-pane {
+            .rack-pane {
                 flex: none;
                 width: 100%;
                 position: static;
             }
-            .comp-stack-pane {
-                flex-direction: row;
-                height: auto;
-            }
-            .comp-bay {
-                height: 70px;
-            }
+
+        }
+    
+        /* Animated sheet-backed locator */
+        .rack-pane{flex-basis:clamp(370px,36vw,530px);min-width:0;max-height:calc(100vh - 2rem);overflow:auto;scrollbar-width:thin;border-radius:20px}
+        .rack-pane .rack{padding:14px}
+        .rack-pane .rack-hdr{margin-bottom:10px}
+        .ca{flex-wrap:wrap}
+        #alPanel{min-width:0;color:var(--text)}
+        .alTools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:9px 0}
+        .alTools select{flex:1;min-width:80px;max-width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);padding:7px;border-radius:9px;font:inherit;font-size:.85rem}
+        .alTools button{padding:6px 10px}
+        .alScene{position:relative;background:radial-gradient(#a4bdc459 1px,transparent 1px) 0 0/16px 16px,linear-gradient(130deg,#f5fbfc,#dfeaec);border-radius:14px;overflow:hidden;border:1px solid var(--border)}
+        .dark .alScene{background-color:#334155;background-image:radial-gradient(#ffffff19 1px,transparent 1px);background-size:16px 16px}
+        #alCanvas{width:100%;display:block;aspect-ratio:1.11;touch-action:none;cursor:grab}
+        #alStatus{position:absolute;top:8px;left:8px;background:var(--surface);color:var(--text);padding:5px 9px;font-size:.74rem;border-radius:9px;pointer-events:none;font-weight:600}
+        #alPath.located{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:9px;padding:9px 11px;background:#fff6d6;border:1px solid #e8b845;border-radius:11px;color:#684000;font-size:.93rem;font-weight:700;line-height:1.4}
+        body.dark #alPath.located{background:#3c321e;border-color:#a88334;color:#ffe49a}
+        #alPath.located span{min-width:0}
+        #alPath.located span+span::before{content:'›';margin-right:7px;opacity:.78}
+        #alPath.located strong{display:inline-block;background:#ffcf48;color:#352300;padding:4px 10px;border-radius:7px;font-weight:800;max-width:100%}
+        #alName{margin-top:12px;font-size:1rem;overflow-wrap:anywhere}
+        #alPath{font-size:.85rem;color:var(--text2);line-height:1.6;margin-top:4px;overflow-wrap:anywhere}
+        #alModal:empty{display:none}
+        #alModal{background:var(--surface);padding:15px;border-radius:20px;width:min(44vw,490px);max-height:90vh;overflow:auto}
+        #locateModal{gap:12px}
+        @media(max-width:950px){
+            .rack-pane{flex:none;max-height:none;overflow:visible}
+            .inv-pane{width:100%}
+            #alCanvas{max-height:380px}
+            #locateModal{flex-direction:column;justify-content:flex-start;overflow:auto}
+            #locateModal .modal,#alModal{flex:none;max-height:none;width:min(100%,480px);overflow:visible}
+            #alModal #alCanvas{max-height:250px}
         }
     </style>
 </head>
@@ -910,7 +846,7 @@
         </div>
 
         <!-- Locate & Pick Quantity Modal -->
-        <div class="ov" id="locateModal">
+        <div class="ov" id="locateModal"><div id="alModal"></div>
             <div class="modal">
                 <h3 style="display:flex;align-items:center;gap:.4rem;"><span style="color:#facc15;">💡</span> Locate & Pick Item</h3>
                 <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
@@ -979,23 +915,28 @@
 
         <!-- PAGE 1: MAIN DASHBOARD PAGE -->
         <div id="pageMain" class="main-layout">
-            <!-- Left Pane: 11x3 Physical Storage Rack -->
+            <!-- Animated locator -->
             <div class="rack-pane">
                 <section class="rack">
-                    <div class="rack-hdr">
-                        <h2 id="rackTitle">📺 Storage Rack 11x3</h2>
-                        <div style="display:flex;align-items:center;gap:.6rem;">
-                            <label style="font-size:.8rem;font-weight:600;color:var(--text2)">Show box: </label>
-                            <select id="rack-box-select" onchange="changeRackBox(this.value)" style="padding:.25rem .5rem;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:.8rem;outline:none;cursor:pointer;">
-                                <option value="0">All Boxes</option>
-                            </select>
-                            <div class="led-badge">
-                                <span class="led-dot" id="ldot"></span>
-                                <span id="lst">LED Off</span>
+                    <div class="rack-hdr"><h2>Item locator</h2>
+                        <div class="led-badge"><span class="led-dot" id="ldot"></span><span id="lst">LED Off</span></div>
+                    </div>
+                    <div id="alHome">
+                        <div id="alPanel">
+                            <div class="alTools">
+                                <select id="alShelf" aria-label="View shelf"><option>Loading…</option></select>
+                                <button class="btn btn-o btn-sm" id="alOverview" title="Close the shelf">Shelf</button><button class="btn btn-o btn-sm" id="alMinus" aria-label="Zoom out">−</button>
+                                <button class="btn btn-o btn-sm" id="alPlus" aria-label="Zoom in">+</button>
+                                <button class="btn btn-o btn-sm" id="alReset">Fit</button>
+                                <button class="btn btn-o btn-sm" id="alDetail" disabled>Slots</button><button class="btn btn-p btn-sm" id="alReplay" disabled>Replay</button>
                             </div>
+                            <div class="alScene">
+                                <canvas id="alCanvas" aria-label="Animated storage layout. Drag to pan."></canvas>
+                                <span id="alStatus" role="status">Loading layout…</span>
+                            </div>
+                            <h3 id="alName"></h3><div id="alPath"></div>
                         </div>
                     </div>
-                    <div class="rack-grid" id="rg"></div>
                 </section>
             </div>
 
@@ -1016,8 +957,6 @@
                 <div class="grid" id="cg"></div>
             </div>
 
-            <!-- Rightmost Pane: Physical Rack Compartments Visualizer (A, B, C, D) -->
-            <div class="comp-stack-pane" id="compStackPane"></div>
         </div>
 
         <!-- PAGE 2: STORAGE STRUCTURE MANAGER PAGE -->
@@ -1055,7 +994,6 @@
             var activeId = null;
             var srch = '';
             var activeCat = 'All';
-            var selectedRackBox = 0;
             var selectedHShelf = 'Shelf 1';
             var selectedHComp = 'A';
             var selectedHBox = null;
@@ -1342,7 +1280,329 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
             if (dark) document.body.classList.add('dark');
             updDk(); if (typeof isESP !== "undefined" && isESP) { var espBtns = document.querySelectorAll(".esp-only-btn"); espBtns.forEach(function(b){ b.style.display="inline-block"; }); var p = document.getElementById("connStatusPill"); if (p) { p.innerHTML = "&#128230; ESP Local Storage Connected"; p.style.background="#e0f2fe"; p.style.color="#0369a1"; p.style.borderColor="#7dd3fc"; } } if (typeof isESP !== "undefined" && isESP) { var espBtns = document.querySelectorAll(".esp-only-btn"); espBtns.forEach(function(b){ b.style.display="inline-block"; }); var p = document.getElementById("connStatusPill"); if (p) { p.innerHTML = "&#128230; ESP Local Storage Connected"; p.style.background="#e0f2fe"; p.style.color="#0369a1"; p.style.borderColor="#7dd3fc"; } }
 
-            buildRackGrid();
+            /* Read-only locator. Keep the verified layout separate from legacy inventory backfills. */
+            const locator = (() => {
+                const el = id => document.getElementById(id);
+                const cv = el('alCanvas');
+                if (!cv.getContext) return null;
+                const c = cv.getContext('2d'), teal='#007e72', ink='#283e48';
+                if (!c) return null;
+                let detail=false;
+                let shelves=[], target=null, selected=0, progress=1, frame=0, zoom=1, panX=0, panY=0;
+                const key = value => String(value).trim().toLowerCase();
+                const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+                function load(registry) {
+                    const last = target?.item;
+                    shelves = registry.shelves.map(raw => {
+                        const name = getShelfObj(raw).name;
+                        const k = Object.keys(registry.compartments).find(k=>key(k)===key(name));
+                        const bays = (registry.compartments[k] || []).map((entry,index) => {
+                            const bay = getCompObj(entry,index);
+                            const path = key(name)+'->'+key(bay.name);
+                            const boxes = (registry.boxes[path] || []).map(b => {
+                                const num = getBoxNum(b.boxNum || b.name || b);
+                                const slots = (registry.slots[path+'->box '+num] || []).map(s => ({
+                                    ...getSlotObj(s), num:getSlotNum(s.slotNum || s.name || s)
+                                }));
+                                return {num,slots,w:Number(b.w)||0,l:Number(b.l)||0};
+                            });
+                            return {...bay,boxes};
+                        });
+                        return {name,bays};
+                    });
+                    el('alShelf').replaceChildren(...shelves.map((s,i)=>new Option(s.name,i)));
+                    const item = last && items.find(i=>i.id===last.id && i.name===last.name);
+                    if(item) show(item,false);
+                    else overview(Math.min(selected,shelves.length-1));
+                }
+            
+                function overview(index) {
+                    target=null;
+                    selected=Math.max(0,index);
+                    el('alShelf').value=selected;
+                    el('alReplay').disabled=true;
+                    const shelf=shelves[selected];
+                    el('alName').textContent=shelf ? shelf.name+' · '+shelf.bays.length+' compartments' : 'No saved shelves';
+                    el('alPath').classList.remove('located');
+                    el('alPath').textContent='Search or select View on an item to see its slot.';
+                    play(false);
+                }
+            
+                function show(item,animate=true) {
+                    selected=shelves.findIndex(s=>key(s.name)===key(item.shelf));
+                    const bay=shelves[selected]?.bays.find(b=>b.name===cleanCompNameJS(item.compartment));
+                    const bin=bay?.boxes.find(b=>b.num===item.boxNum);
+                    const slot=bin?.slots.find(s=>s.num===item.subBox);
+                    target={item,bay,bin,slot};
+                    el('alShelf').value=selected;
+                    el('alName').textContent=item.name;
+                    el('alReplay').disabled=selected<0;
+                    const path=el('alPath');
+                    path.classList.add('located');
+                    path.replaceChildren(...[item.shelf,'Compartment '+item.compartment,item.box,item.slot].map((label,index)=>{
+                        const part=document.createElement('span');
+                        const text=index===3?part.appendChild(document.createElement('strong')):part;
+                        text.textContent=label;
+                        return part;
+                    }));
+                    play(animate && selected>=0);
+                }
+                function reveal(item) {
+                    show(item);
+                    if(el('alPanel').getBoundingClientRect().top<0 || el('alPanel').getBoundingClientRect().bottom>innerHeight)
+                        el('alPanel').scrollIntoView({block:'center'});
+                }
+                function modal(item) {
+                    if(item) {
+                        el('alModal').appendChild(el('alPanel'));
+                        show(item);
+                    } else el('alHome').appendChild(el('alPanel'));
+                }
+            
+                function play(animate) {
+                    cancelAnimationFrame(frame);
+                    zoom=1; panX=panY=0;
+                    detail=false;
+                    el('alDetail').disabled=!target?.bin;
+                    el('alDetail').textContent='Slots';
+                    const start=performance.now();
+                    function tick(time) {
+                        progress=clamp((time-start)/3500,0,1);
+                        draw();
+                        if(progress<1) frame=requestAnimationFrame(tick);
+                    }
+                    if(animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) tick(start);
+                    else {progress=1;draw()}
+                }
+                function box(x,y,w,h,f,r=0,s){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=1;c.stroke()}}
+            function poly(f,...a){c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fillStyle=f;c.fill()}
+            function grad(y,h,a,b){let g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+            function txt(s,x,y,size,f='white'){c.fillStyle=f;c.textAlign='center';c.font='bold '+size+'px Segoe UI, sans-serif';c.fillText(s,x,y)}
+            function ease(a,b){let u=Math.max(0,Math.min(1,(progress-a)/(b-a)));return u*u*(3-2*u)}
+            
+                function cabinet(shelf,open,focus,pull) {
+                    c.save();
+                    c.transform(1,.075,0,1,0,-12);
+                    c.save();c.filter='blur(10px)';poly('#26495235',-34,393,300,393,390,334,68,334);c.restore()
+            for(let x of [9,266])box(x,372,25,20,'#425661',2)
+            poly('#869aa3',300,0,381,-49,381,329,300,378)
+            poly('#d9e2e6',0,0,81,-49,381,-49,300,0)
+            box(0,0,300,378,grad(0,378,'#f9fcfc','#b3c3ca'),3,'#8298a2')
+            box(10,11,280,356,'#354951',2)
+            
+                    let origin;
+                    for(const bay of shelf.bays) {
+                        const x=12+bay.x*2.76, y=13+bay.y*3.51;
+                        const w=2.76*Math.min(100-bay.x,bay.w), h=3.51*Math.min(100-bay.y,bay.h);
+                        if(w<=0 || h<=0) continue;
+                        const active=open>.8 && focus && target?.bay===bay;
+                        box(x,y,w,h,active?'#00695f':'#526774',2,active?'#5fffe1':'#c5d0d5');
+                        txt(bay.name,x+Math.min(11,w*.12),y+h/2+5,Math.min(15,w*.2));
+                        // Boxes have no saved position. Pack them in sheet order within each bay.
+                        const label=Math.min(21,w*.24), count=bay.boxes.length;
+                        const cols=clamp(Math.round(Math.sqrt(count*(w-label)/(h*1.65))),1,Math.max(1,count));
+                        const rows=Math.max(1,Math.ceil(count/cols));
+                        const bw=Math.min(131,(w-label-2)/cols), bh=Math.min(54,(h-3)/rows);
+                        bay.boxes.forEach((b,i)=>{
+                            const bx=x+label+i%cols*bw, by=y+2+Math.floor(i/cols)*bh;
+                            const hit=active && b===target.bin;
+                            if(hit) origin={bx,by,bw,bh};
+                            if(hit && pull>0) {box(bx,by,bw-1,bh-1,'#102832',2);return}
+                            face(bx,by,bw-1,bh-1,b.num,hit);
+                        });
+                    }
+                    for(let i of [0,1]){
+            let sign=i?1:-1,ang=open*2.43,w=149*(-Math.cos(ang)*sign-.49*Math.sin(ang)),h=149*.39*Math.sin(ang)
+            c.save();c.translate(i?300:0,0);c.transform(w/149,h/149,0,1,0,0)
+            box(0,0,149,378,grad(0,378,'#f5f9fa','#becdd4'),3,'#859aa4')
+            box(8,10,133,358,grad(0,378,'#dae4e8','#b2c3cb'),3,'#9badb6')
+            box(11,13,128,352,grad(0,378,'#e8eff2','#d4dfe4'),2)
+            for(let y of [38,46,54,62,311,319,327,335]){box(37,y,75,5,'#fafcfd',2);box(37,y,75,3,'#80949e',2)}
+            for(let y of [21,355])for(let x of [19,130])box(x,y,3,3,'#7a909c',2)
+            box(122,163,12,50,'#738992',4);box(124,165,8,45,ink,3)
+            for(let y of [21,176,330])box(-3,y,7,27,'#7b9099',2)
+            c.restore()
+            }
+            
+                    if(open<.1) {
+                        box(38,76,224,47,focus?teal:ink,5);
+                        txt(shelf.name,150,108,Math.min(26,340/shelf.name.length));
+                    }
+                    if(origin && pull>0) slide(origin,pull);
+                    c.restore();
+                    if(detail && target?.bin && focus) drawTray(origin||{bx:0,by:0,bw:130,bh:51},1);
+                }
+            
+                const pad=n=>String(n).padStart(2,'0');
+                function drawer(x,y,b,hit){
+            box(x,y,130,51,hit?'#00564c':'#7d929d',4)
+            box(x,y,130,48,grad(y,48,hit?'#21b49e':'#f3f7f9',hit?'#008676':'#c2d1d9'),4,hit?'#42edd2':'#a1b4bd')
+            box(x+5,y+4,120,2,'#ffffff85',1)
+            box(x+11,y+17,27,17,hit?'#00685e':'#f9fbfc',3);txt(pad(b),x+24,y+29,11,hit?'white':'#485e69')
+            box(x+51,y+19,46,13,'#ffffff99',5);box(x+51,y+17,46,13,hit?'#005348':'#4a606b',5);box(x+54,y+20,40,4,'#182f3866',2)
+            }
+            
+                function face(x,y,w,h,num,active) {
+                    c.save();
+                    c.translate(x,y);
+                    c.scale(w/130,h/51);
+                    drawer(0,0,num,active);
+                    c.restore();
+                    if(w<88 || h<31){
+                        box(x+w*.035,y+h*.15,w*.39,h*.67,active?'#00685e':'#f9fbfc',1);
+                        txt(pad(num),x+w*.23,y+h*.65,Math.min(13,w*.28,h*.48),active?'white':ink);
+                    }
+                }
+                // Same local projection as the prototype. Only the drawer width and slot
+                // coordinates vary with the sheet. Keep the rear edge at the cabinet.
+                function slide({bx,by,bw,bh},p){
+                    const {bin,slot}=target;
+                    const width=bw-1,height=bh-1,depth=168,d=depth*p;
+                    const {slots,W,H,overlap,cols,rows}=geometry(bin);
+                    let anchor;
+                    c.save();
+                    c.translate(bx,by);
+                    poly('#006158',width,0,width-d*.59,d*.41,width-d*.59,d*.41+height,width,height);
+                    c.save();
+                    c.transform(1,0,-.59*p,.41*p,0,0);
+                    box(0,0,width,depth,'#12ab98');
+                    slots.forEach((s,i)=>{
+                        const x=2+(width-4)*(overlap?i%cols/cols:s.x/W);
+                        const y=5+(depth-10)*(overlap?Math.floor(i/cols)/rows:s.y/H);
+                        const w=(width-4)*(overlap?1/cols:s.w/W);
+                        const h=(depth-10)*(overlap?1/rows:s.l/H);
+                        const hit=s===slot;
+                        c.save();
+                        c.translate(x,y);
+                        c.scale(w/30.5,h/79);
+                        box(1,2,28,74,hit?'#ffcd56':'#005f59',2)
+            box(3,9,24,66,hit?'#ffe59c':'#288b82',2)
+            if(hit){box(6,20,18,40,ink,2);box(10,17,9,9,'#fff');for(let k=0;k<5;k++)box(7,27+6*k,3,3,'#ffe28b')}
+            
+                        c.restore();
+                        if(hit)anchor={x:bx+x+w/2-.59*(y+h/2),y:by+.41*(y+h/2)};
+                    });
+                    c.restore();
+                    face(-d*.59,d*.41,width,height,bin.num,true);
+                    c.restore();
+                    if(anchor && p===1 && !detail){
+                        c.save();
+                        c.transform(1,-.075,0,1,0,12);
+                        const X=anchor.x,Y=anchor.y+.075*X-12;
+                        const side=bx+width/2<150?-1:1,b=118+side*297,y=Math.max(-4,Y-53);
+                        c.beginPath();c.moveTo(X,Y);c.lineTo(X+side*47,y);c.lineTo(b,y);c.strokeStyle='white';c.lineWidth=5;c.stroke();c.strokeStyle=teal;c.lineWidth=2;c.stroke()
+            box(X-6,Y-6,12,12,'white',6);box(X-4.5,Y-4.5,9,9,'#ffcc38',4.5)
+            box(b-58,y-21,116,42,teal,10);txt('Slot '+pad(slot.num),b,y+7,21)
+                        c.restore();
+                    }
+                }
+                function geometry(bin){
+                    const slots=bin.slots;
+                    const W=Math.max(1,bin.w,...slots.map(s=>s.x+s.w));
+                    const H=Math.max(1,bin.l,...slots.map(s=>s.y+s.l));
+                    const overlap=slots.some((a,i)=>slots.slice(i+1).some(b=>
+                        Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>.01 &&
+                        Math.min(a.y+a.l,b.y+b.l)-Math.max(a.y,b.y)>.01));
+                    const cols=Math.max(1,Math.ceil(Math.sqrt(slots.length*1.4)));
+                    const rows=Math.ceil(slots.length/cols);
+                    return {slots,W,H,overlap,cols,rows};
+                }
+                function drawTray({bx,by,bw,bh},p) {
+                    const {bin,slot}=target;
+                    const {slots,W,H,overlap,cols,rows}=geometry(bin);
+                    const width=clamp(270*W/H,210,360);
+                    const depth=clamp(Math.max(350*H/W,slots.length>16?285:210),210,285);
+                    const left=150-width/2, top=175-depth/2;
+                    const x=bx+(left-bx)*p, y=by+.075*bx-12+(top-by-.075*bx+12)*p;
+                    c.save();
+                    c.globalAlpha=p*.45;
+                    box(-250,-100,850,640,'#102d38');
+                    c.restore();
+                    c.save();
+                    c.translate(x,y);
+                    c.transform((bw+(width-bw)*p)/width,0,-.46*(1-p)-.08,p,0,0);
+                    c.shadowColor='#07233188';c.shadowBlur=15;c.shadowOffsetY=9;
+                    box(-6,-6,width+12,depth+12,'#00a594',7,'#98f3e8');
+                    c.shadowColor='transparent';
+                    box(0,0,width,depth,'#143f47',4);
+                    slots.forEach((s,i)=>{
+                        const u=overlap?i%cols*width/cols:s.x/W*width;
+                        const v=overlap?Math.floor(i/cols)*depth/rows:s.y/H*depth;
+                        const w=overlap?width/cols:s.w/W*width;
+                        const h=overlap?depth/rows:s.l/H*depth;
+                        const hit=s===slot;
+                        box(u+1,v+1,Math.max(1,w-2),Math.max(1,h-2),hit?'#ffd256':'#ddf3f0',2);
+                        txt(s.num,u+w/2,v+h/2+Math.min(5,h*.15),Math.min(20,w*.49,h*.72),hit?'#472900':'#215656');
+                    });
+                    c.restore();
+                    const front=x-depth*(.46*(1-p)+.08);
+                    const length=bw+(width-bw)*p;
+                    box(front-5,y+depth*p,length+10,37,grad(y+depth*p,37,'#099d8d','#00665f'),5);
+                    if(p>.7)txt('Box '+bin.num+'   /   '+slots.length+' slots',front+length/2,y+depth*p+24,16);
+                    if(p===1){
+                        const note=overlap?'Overlapping slots · grid view':W>bin.w+.05||H>bin.l+.05?'Fitted to slot boundaries':'';
+                        if(note)txt(note,145,393,16);
+                    }
+                }
+                function draw() {
+                    const w=cv.clientWidth,h=cv.clientHeight;
+                    if(!w || !h)return;
+                    const ratio=Math.min(devicePixelRatio,2);
+                    if(cv.width!==Math.round(w*ratio)||cv.height!==Math.round(h*ratio)){
+                        cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio);
+                    }
+                    c.setTransform(ratio,0,0,ratio,0,0);
+                    c.clearRect(0,0,w,h);
+                    const shelf=shelves[selected];
+                    const stage=el('alStatus');
+                    if(!shelf){stage.textContent='Shelf not found in saved layout';return}
+                    const z=ease(.17,.44),open=target?ease(.44,.7):0,pull=target?ease(.7,.95):0;
+                    const status=progress<.44?shelf.name:progress<.7?'Opening cabinet':!target?'Shelf closed':
+                        !target.bay?'Compartment not in saved layout':!target.bin?'Box not in saved layout':
+                        pull<1?'Opening '+target.item.box:target.slot?target.item.slot+' highlighted':'Slot not in saved layout';
+                    if(stage.textContent!==status)stage.textContent=status;
+                    c.translate(w/2+panX,h/2+panY);
+                    const scale=Math.min(w/740,h/560)*zoom;
+                    c.scale(scale,scale);
+                    const k=Math.min(.46,700/(shelves.length*413));
+                    if(z<1){
+                        c.save();c.globalAlpha=1-z;
+                        txt('STORAGE ROOM',0,-160,19,ink);
+                        poly('#dbe6e8',-365,120,325,120,365,62,-325,62);c.restore();
+                    }
+                    shelves.forEach((s,i)=>{
+                        const chosen=i===selected;
+                        if(!chosen && z>=1)return;
+                        c.save();
+                        c.globalAlpha=chosen?1:1-z;
+                        const size=k+(1-k)*z;
+                        c.translate((i-(shelves.length-1)/2)*413*k*(1-z)-191*k*(1-z)-(target?118:175)*z,-170*k*(1-z)-175*z);
+                        c.scale(size,size);
+                        cabinet(s,chosen?open:0,chosen,chosen?pull:0);
+                        c.restore();
+                    });
+                }
+                el('alDetail').onclick=()=>{
+                    cancelAnimationFrame(frame);
+                    progress=1;detail=!detail;
+                    el('alDetail').textContent=detail?'Drawer':'Slots';
+                    el('alReset').click();
+                };
+                el('alShelf').onchange=e=>overview(Number(e.target.value));
+                el('alReplay').onclick=()=>play(true); el('alOverview').onclick=()=>overview(Math.max(0,selected));
+                el('alReset').onclick=()=>{zoom=1;panX=panY=0;draw()};
+                el('alPlus').onclick=()=>{zoom=Math.min(4,zoom*1.25);draw()};
+                el('alMinus').onclick=()=>{zoom=Math.max(.6,zoom*.8);draw()};
+                let drag;
+                cv.onpointerdown=e=>{drag=[e.clientX-panX,e.clientY-panY];cv.setPointerCapture(e.pointerId)};
+                cv.onpointermove=e=>{if(drag){panX=e.clientX-drag[0];panY=e.clientY-drag[1];draw()}};
+                cv.onpointerup=cv.onpointercancel=()=>drag=null;
+                new ResizeObserver(draw).observe(cv);
+                return {load,show,reveal,modal};
+            })();
+            
+            
+            
             fetchInventory();
 
             function normalizeItem(raw) {
@@ -1570,6 +1830,7 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
                 var rawItems = Array.isArray(data) ? data : (data.items || []);
                 if (Array.isArray(rawItems)) {
                     items = rawItems.map(normalizeItem);
+                    locator?.load(structRegistry);
                     try { localStorage.setItem('smartrack_cached_items_v1', JSON.stringify(items)); } catch(e) {}
                     syncItemsToStructure();
                     render();
@@ -1736,169 +1997,7 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
             }
             window.switchPage = switchPage;
 
-             function resolveTargetComp(selectedBoxNum) {
-                 if (window.selectedCompartment) return window.selectedCompartment;
-                 var boxComp = null;
-                 if (structRegistry && structRegistry.boxes) {
-                     Object.keys(structRegistry.boxes).forEach(function(bKey) {
-                         var list = structRegistry.boxes[bKey] || [];
-                         var found = list.some(function(b) {
-                             var bName = typeof b === 'string' ? b : (b ? b.name : '');
-                             return getBoxNum(bName) === selectedBoxNum;
-                         });
-                         if (found) {
-                             var parts = bKey.split('->');
-                             if (parts.length > 1) {
-                                 boxComp = cleanCompNameJS(parts[1]);
-                             }
-                         }
-                     });
-                 }
-                 return boxComp;
-             }
-
-             // The dashboard rack is the physical LED matrix. It adapts its
-             // grid size to the selected box's specs (or defaults to 11x3 for all/Box 1-10).
-             function buildPhysicalRackGrid(grid) {
-                 var selectedBoxNum = selectedRackBox || 1;
-                 var spec = getBoxSpecFromData(selectedBoxNum);
-                 var maxRows = (selectedRackBox === 0) ? 11 : (spec.rows || 1);
-                 var maxCols = (selectedRackBox === 0) ? 3 : (spec.cols || 1);
-                 var targetComp = resolveTargetComp(selectedBoxNum);
-
-                 grid.style.display = 'grid';
-                 grid.style.gridTemplateColumns = 'repeat(' + maxCols + ', 1fr)';
-                 grid.style.gap = '8px';
-
-                 for (var row = 1; row <= maxRows; row++) {
-                     for (var col = 1; col <= maxCols; col++) {
-                         (function(r, c) {
-                             var cell = document.createElement('div');
-                             cell.className = 'rc';
-                             cell.id = 'c' + r + '_' + c;
-                             cell.setAttribute('data-row', r);
-                             cell.setAttribute('data-col', c);
-
-                             var labelText = '';
-                             var dimBadge = '';
-                             if (selectedRackBox === 0) {
-                                 var boxNum = (r - 1) * 3 + c;
-                                 labelText = boxNum <= 33 ? 'Box ' + boxNum : '';
-                             } else {
-                                 var slotNum = (r - 1) * spec.cols + c;
-                                 labelText = 'Slot ' + slotNum;
-                                 if (spec.slotW > 0 && spec.slotL > 0) {
-                                     dimBadge = '<span class="rc-dim" style="font-size:0.62rem; color:var(--text2); display:block; opacity:0.8;">' + spec.slotW + '×' + spec.slotL + ' cm</span>';
-                                 }
-                             }
-
-                             cell.innerHTML = '<div class="rc-led"></div><span class="rc-lbl">' + labelText + '</span>' + dimBadge + '<span class="rc-loc" style="font-size:0.62rem; color:var(--text2); display:block; opacity:0.8;"></span><span class="rc-nm" style="font-size:0.65rem; font-weight:700; opacity:0.95; max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>';
-
-                             cell.onclick = function() {
-                                 if (selectedRackBox === 0) {
-                                     var boxNum = (r - 1) * 3 + c;
-                                     if (boxNum <= 33) {
-                                         var sel = document.getElementById('rack-box-select');
-                                         if (sel) {
-                                             sel.value = boxNum;
-                                             changeRackBox(boxNum);
-                                         }
-                                     }
-                                 } else {
-                                     var item = items.find(function(i) {
-                                         var boxMatches = getBoxNum(i.boxNum || i.box) === selectedRackBox;
-                                         var slotNum = (r - 1) * spec.cols + c;
-                                         var compMatches = (!targetComp || cleanCompNameJS(i.compartment) === targetComp);
-                                         return boxMatches && getSlotNum(i.subBox || i.slot) === slotNum && compMatches;
-                                     });
-                                     if (item) openLocateModal(item.id);
-                                     else {
-                                         var slotNum = (r - 1) * spec.cols + c;
-                                         toast('Slot ' + slotNum + ' in Box ' + selectedRackBox + ' is empty');
-                                     }
-                                 }
-                             };
-                             grid.appendChild(cell);
-                         })(row, col);
-                     }
-                 }
-             }
-
-             function updatePhysicalRackGrid() {
-                 var selectedBoxNum = selectedRackBox || 1;
-                 var spec = getBoxSpecFromData(selectedBoxNum);
-                 var maxRows = (selectedRackBox === 0) ? 11 : (spec.rows || 1);
-                 var maxCols = (selectedRackBox === 0) ? 3 : (spec.cols || 1);
-                 var targetComp = resolveTargetComp(selectedBoxNum);
-
-                 for (var row = 1; row <= maxRows; row++) {
-                     for (var col = 1; col <= maxCols; col++) {
-                         var cell = document.getElementById('c' + row + '_' + col);
-                         if (!cell) continue;
-                         var item = items.find(function(i) {
-                             if (selectedRackBox === 0) {
-                                 var boxNum = (row - 1) * 3 + col;
-                                 if (activeId !== null) {
-                                     return i.id === activeId && getBoxNum(i.boxNum || i.box) === boxNum;
-                                 }
-                                 return getBoxNum(i.boxNum || i.box) === boxNum;
-                             } else {
-                                 var boxMatches = getBoxNum(i.boxNum || i.box) === selectedRackBox;
-                                 var slotNum = (row - 1) * spec.cols + col;
-                                 var compMatches = (!targetComp || cleanCompNameJS(i.compartment) === targetComp);
-                                 return boxMatches && getSlotNum(i.subBox || i.slot) === slotNum && compMatches;
-                             }
-                         });
-                         cell.classList.toggle('act', Boolean(item && activeId === item.id));
-                         
-                         var name = cell.querySelector('.rc-nm');
-                         if (name) {
-                             name.textContent = item ? item.name : '';
-                             name.style.display = item ? 'block' : 'none';
-                         }
-                         
-                         var lbl = cell.querySelector('.rc-lbl');
-                         if (lbl) {
-                             lbl.style.display = item ? 'none' : 'block';
-                         }
-                         
-                         var dim = cell.querySelector('.rc-dim');
-                         if (dim) {
-                             dim.style.display = item ? 'none' : 'block';
-                         }
-                         
-                         var location = cell.querySelector('.rc-loc');
-                         if (location) {
-                             location.style.display = 'none';
-                         }
-                     }
-                 }
-             }
-
-            function buildRackGrid() {
-                var g = document.getElementById('rg');
-                if (!g) return;
-                g.innerHTML = '';
-                buildPhysicalRackGrid(g);
-
-                var selectedBoxNum = selectedRackBox || 1;
-                var spec = getBoxSpecFromData(selectedBoxNum);
-
-                var rackTitle = document.getElementById('rackTitle');
-                if (rackTitle) {
-                    var dimStr = (spec.w > 0 && spec.l > 0) ? (' - ' + spec.w + 'x' + spec.l + 'cm') : '';
-                    if (selectedRackBox === 0) {
-                        rackTitle.innerHTML = '📺 All Boxes (' + spec.slotsCount + ' Slots' + dimStr + ')';
-                    } else {
-                        rackTitle.innerHTML = '📦 Box ' + selectedBoxNum + ' Layout (' + spec.slotsCount + ' Slots' + dimStr + ')';
-                    }
-                }
-            }
-
-            function updateRackGrid() {
-                buildRackGrid();
-                updatePhysicalRackGrid();
-
+            function updateLedBadge() {
                 var ldot = document.getElementById('ldot');
                 var lst = document.getElementById('lst');
                 if (ldot && lst) {
@@ -1922,92 +2021,8 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
 
 
 
-            function updateRackBoxSelect() {
-                var sel = document.getElementById('rack-box-select');
-                if (!sel) return;
-                var currentVal = selectedRackBox !== undefined ? selectedRackBox : 0;
-                sel.innerHTML = '<option value="0">All Boxes</option>';
-                
-                var boxNums = [];
-                items.forEach(function(i) {
-                    var bNum = getBoxNum(i.boxNum || i.box);
-                    if (bNum > 0 && boxNums.indexOf(bNum) === -1) boxNums.push(bNum);
-                });
-
-                if (structRegistry && structRegistry.boxes) {
-                    Object.keys(structRegistry.boxes).forEach(function(bKey) {
-                        var bList = structRegistry.boxes[bKey] || [];
-                        bList.forEach(function(bx) {
-                            var bxName = typeof bx === 'string' ? bx : (bx.name || '');
-                            var bNum = getBoxNum(bxName);
-                            if (bNum > 0 && boxNums.indexOf(bNum) === -1) boxNums.push(bNum);
-                        });
-                    });
-                }
-
-                boxNums.sort(function(a, b) { return a - b; });
-
-                boxNums.forEach(function(b) {
-                    var opt = document.createElement('option');
-                    opt.value = b;
-                    opt.textContent = 'Box ' + b;
-                    if (b == currentVal) opt.selected = true;
-                    sel.appendChild(opt);
-                });
-            }
-
-            function updateCompStackVisualizer() {
-                var pane = document.getElementById('compStackPane');
-                if (!pane) return;
-                
-                var activeComp = null;
-                if (activeId !== null) {
-                    var actItem = items.find(function(i) { return i.id === activeId; });
-                    if (actItem) activeComp = cleanCompNameJS(actItem.compartment);
-                } else if (srch) {
-                    var srchItem = items.find(function(i) {
-                        var nMatch = (i.name || '').toLowerCase().indexOf(srch) !== -1;
-                        var cMatch = (i.category || '').toLowerCase().indexOf(srch) !== -1;
-                        var cmMatch = (i.compartment || '').toLowerCase().indexOf(srch) !== -1;
-                        return nMatch || cMatch || cmMatch;
-                    });
-                    if (srchItem) activeComp = cleanCompNameJS(srchItem.compartment);
-                }
-
-                var comps = [];
-                items.forEach(function(i) {
-                    var c = cleanCompNameJS(i.compartment);
-                    if (comps.indexOf(c) === -1) comps.push(c);
-                });
-                if (comps.length === 0) comps = ['A', 'B'];
-                comps.sort();
-
-                var html = '<h3 style="font-size:0.8rem; font-weight:700; text-align:center; color:var(--text2); margin-bottom:0.2rem;">📍 Compartment</h3>';
-                
-                comps.forEach(function(c) {
-                    var isGlow = (window.selectedCompartment === c || (activeId !== null && activeComp === c));
-                    html += '<div class="comp-bay' + (isGlow ? ' glowing-active' : '') + '" onclick="filterByCompartment(\'' + c + '\')" title="Compartment ' + c + '">' +
-                        '<span>' + c + '</span>' +
-                        '<span style="font-size:0.62rem; font-weight:700; opacity:0.9; margin-top:2px;">' + (isGlow ? '⚡ ACTIVE' : 'Bay ' + c) + '</span>' +
-                        '</div>';
-                });
-                
-                pane.innerHTML = html;
-            }
-
-            window.filterByCompartment = function(c) {
-                if (window.selectedCompartment === c) {
-                    window.selectedCompartment = null;
-                } else {
-                    window.selectedCompartment = c;
-                }
-                renderMainPage();
-            };
-
             function renderMainPage() {
-                updateRackBoxSelect();
-                updateRackGrid();
-                updateCompStackVisualizer();
+                updateLedBadge();
 
                 var cats = ['All', 'Electronics', 'Resistor', 'Capacitors', 'Active', 'Passive', 'Connectors', 'PCB', 'Debuggers', 'Cables', 'General Items'];
                 var cf = document.getElementById('cf');
@@ -2025,8 +2040,7 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
                     var isStructPlaceholder = i.name && (nLower.indexOf('compartment ') === 0 || (nLower.indexOf('slot ') === 0 && i.quantity === 0 && !i.row) || (nLower.indexOf('box ') === 0 && i.quantity === 0 && !i.row));
                     var mCat = (activeCat === 'All' || i.category === activeCat);
                     var mSrch = (!srch || i.name.toLowerCase().indexOf(srch) !== -1 || i.category.toLowerCase().indexOf(srch) !== -1);
-                    var mComp = (!window.selectedCompartment || cleanCompNameJS(i.compartment) === window.selectedCompartment);
-                    return !isStructPlaceholder && mCat && mSrch && mComp;
+                    return !isStructPlaceholder && mCat && mSrch;
                 });
 
                 document.getElementById('cb').textContent = filtered.length + ' items';
@@ -2050,7 +2064,6 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
                         '<div class="ci">' +
                         '<span>📦 Qty: ' + item.quantity + '</span>' +
                         '<span style="' + locStyle + '">📍 ' + escapeHtml(item.shelf) + ' ➔ <strong>Compartment ' + escapeHtml(item.compartment) + '</strong> ➔ ' + escapeHtml(item.box) + ' ➔ ' + escapeHtml(item.slot) + '</span>' +
-                        (item.isSmart ? '<span style="color:#10b981;">💡 LED: R' + item.row + 'C' + item.col + '</span>' : '') +
                         (item.quantity < 5 ? '<span class="low">LOW</span>' : '') +
                         '</div>';
 
@@ -2069,6 +2082,14 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
                         '</div>';
 
                     card.innerHTML = html;
+                    if (locator) {
+                        const view = document.createElement('button');
+                        view.className='btn btn-o btn-sm';
+                        view.textContent='View';
+                        view.title='Show storage location without picking';
+                        view.onclick=()=>locator.reveal(item);
+                        card.querySelector('.ca').prepend(view);
+                    }
                     cg.appendChild(card);
                 });
             }
@@ -3321,11 +3342,6 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
             };
 
             // Global Actions
-            window.changeRackBox = function (val) {
-                selectedRackBox = parseInt(val, 10);
-                renderMainPage();
-            };
-
             window.onHShelfChange = function (val) {
                 selectedHShelf = val;
                 selectedHBox = null;
@@ -3553,10 +3569,6 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
                 retFields.style.display = item.isReturnable ? 'flex' : 'none';
 
                 activeId = item.id;
-                selectedRackBox = item.boxNum || 1;
-                var sel = document.getElementById('rack-box-select');
-                if (sel) sel.value = selectedRackBox;
-
                 clearTimeout(window._ledOffTimer);
                 window._ledOffTimer = setTimeout(function() {
                     activeId = null;
@@ -3564,11 +3576,13 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
                 }, 10000);
 
                 document.getElementById('locateModal').classList.add('open');
+                locator?.modal(item);
                 render();
             };
 
             window.closeLocateModal = function () {
                 document.getElementById('locateModal').classList.remove('open');
+                locator?.modal(null);
                 locateItemData = null;
                 clearTimeout(window._ledOffTimer);
                 activeId = null;
@@ -3651,6 +3665,7 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
                     return i.name.toLowerCase().indexOf(srch) !== -1 || i.category.toLowerCase().indexOf(srch) !== -1;
                 }).slice(0, 7);
 
+                if (matches.length === 1) locator?.show(matches[0]);
                 if (matches.length > 0) {
                     ac.innerHTML = '';
                     matches.forEach(function (m) {
@@ -3662,8 +3677,7 @@ var elemModalType = ''; // 'shelf', 'comp', 'box', 'slot'
                             srch = m.name.toLowerCase();
                             ac.style.display = 'none';
                             activeId = m.id;
-                            selectedRackBox = m.boxNum || 1;
-                            document.getElementById('rack-box-select').value = selectedRackBox;
+                            locator?.show(m);
                             switchPage('main');
                         };
                         ac.appendChild(d);
